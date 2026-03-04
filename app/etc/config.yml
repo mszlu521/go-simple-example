@@ -1,0 +1,45 @@
+app:
+  name: "ms-player-go"
+server:
+  mode: "debug" # gin的模式: debug, release, test
+  host: "0.0.0.0" # 监听地址和端口，0.0.0.0 表示监听所有网卡
+  port: 8888
+  readTimeout: 10s # 读取超时时间（秒）
+  writeTimeout: 10s # 写入超时时间（秒）
+  cors:
+    -  "*"
+auth:
+  isAuth: true
+  ignores:
+    - "/api/v1/login"
+    - "/api/v1/pay/notify"
+  needLogins:
+    - "/api/v1/user/info"
+    - "/api/v1/sync"
+    - "/api/v1/data"
+    - "/api/v1/vip/purchase"
+    - "/api/v1/vip/info"
+    - "/api/v1/pay/create"
+log:
+  level: "info"
+  format: "pretty" # 日志格式: json, pretty, text 生产环境请选择json
+  addSource: true
+db:
+  mysql:
+    host: "localhost"
+    port: 3306
+    user: "root"
+    password: "root"
+    database: "clock"
+    maxIdleConns: 10
+    maxOpenConns: 100
+  redis:
+    addr: "localhost:6379"
+    password: ""
+    db: 0
+    maxIdleConns: 1
+    maxOpenConns: 10
+jwt:
+  secret: "mszlu-clock"
+  expire: 720h  # 30天
+  refresh: 920h
